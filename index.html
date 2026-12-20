@@ -1,75 +1,119 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Aristide TCHETCHE — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aristide TCHETCHE, data analyst à Lyon</title>
+<meta name="description" content="J'explique les chiffres à ceux qui décident. Portfolio d'Aristide TCHETCHE, alternant data analyst chez Orange Wholesale France.">
+<link rel="canonical" href="https://tcharis.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://tcharis.github.io/">
+<meta property="og:title" content="Aristide TCHETCHE, data analyst à Lyon">
+<meta property="og:description" content="J'explique les chiffres à ceux qui décident. Portfolio d'Aristide TCHETCHE, alternant data analyst chez Orange Wholesale France.">
+<meta property="og:image" content="https://tcharis.github.io/assets/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/commun.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aristide TCHETCHE","jobTitle":"Alternant data analyst","worksFor":{"@type":"Organization","name":"Orange Wholesale France"},"address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"},"url":"https://tcharis.github.io/","sameAs":["https://www.linkedin.com/in/aristide-tchetche","https://github.com/Tcharis"]}</script>
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:#000;font-family:'Outfit',sans-serif}
-canvas{position:fixed;inset:0;z-index:0}
-.wrapper{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.top-label{font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:40px;animation:fadeUp .8s ease .1s both}
-h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900;color:#fff;text-align:center;line-height:1.05;margin-bottom:12px;animation:fadeUp .8s ease .25s both}
-h1 span{background:linear-gradient(135deg,#3b82f6,#8b5cf6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{font-size:1rem;color:rgba(255,255,255,.4);text-align:center;margin-bottom:52px;animation:fadeUp .8s ease .4s both}
-.cards{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s ease .55s both}
-.card{position:relative;width:210px;padding:30px 22px 26px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);backdrop-filter:blur(20px);cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:13px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;overflow:hidden}
-.card::before{content:'';position:absolute;inset:0;border-radius:20px;opacity:0;transition:opacity .4s}
-.card-ui::before{background:radial-gradient(circle at 50% 0%,rgba(59,130,246,.25),transparent 65%)}
-.card-term::before{background:radial-gradient(circle at 50% 0%,rgba(34,197,94,.2),transparent 65%)}
-.card-book::before{background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 65%)}
-.card:hover::before{opacity:1}
-.card-ui:hover{border-color:rgba(59,130,246,.5);box-shadow:0 24px 60px rgba(59,130,246,.2);transform:translateY(-10px) scale(1.02)}
-.card-term:hover{border-color:rgba(34,197,94,.4);box-shadow:0 24px 60px rgba(34,197,94,.15);transform:translateY(-10px) scale(1.02)}
-.card-book:hover{border-color:rgba(251,191,36,.4);box-shadow:0 24px 60px rgba(251,191,36,.15);transform:translateY(-10px) scale(1.02)}
-.card-dash::before{background:radial-gradient(circle at 50% 0%,rgba(0,212,170,.22),transparent 65%)}
-.card-dash:hover{border-color:rgba(0,212,170,.45);box-shadow:0 24px 60px rgba(0,212,170,.18);transform:translateY(-10px) scale(1.02)}
-.card-dash .icon-box{background:rgba(0,212,170,.12)}
-.icon-box{width:58px;height:58px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:transform .3s}
-.card:hover .icon-box{transform:scale(1.15) rotate(-5deg)}
-.card-ui .icon-box{background:rgba(59,130,246,.15)}
-.card-term .icon-box{background:rgba(34,197,94,.1)}
-.card-book .icon-box{background:rgba(251,191,36,.12)}
-.card-name{font-size:1rem;font-weight:700;color:#fff}
-.card-desc{font-size:.73rem;color:rgba(255,255,255,.33);text-align:center;line-height:1.5}
-.card-arr{font-size:1rem;color:rgba(255,255,255,.12);transition:transform .3s,color .3s}
-.card:hover .card-arr{transform:translateX(5px);color:rgba(255,255,255,.5)}
-.hint{position:absolute;bottom:24px;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.12);animation:fadeUp .8s ease .8s both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){.cards{flex-direction:column;align-items:center}.card{width:100%;max-width:280px}}
+:root{color-scheme:dark}
+body{background:#062a1f;color:#f4f8f5;min-height:100svh;display:grid}
+#ciel{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);width:min(1320px,100% - 48px);margin:auto;padding:40px 0;min-height:100svh;align-content:center}
+.texte{grid-column:1;display:grid;gap:clamp(26px,4.5vh,46px)}
+.qui{font-size:17px;color:#b9d3c7}
+.qui strong{color:#fff;font-weight:700}
+h1{font-size:clamp(2.5rem,5.3vw,4.9rem);font-stretch:118%;font-weight:850;line-height:.98;letter-spacing:-.03em}
+.choix a{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) auto;gap:18px;align-items:center;padding:17px 4px;border-top:1px solid #24594a;text-decoration:none;transition:padding .3s,background .3s,color .3s}
+.choix li:last-child a{border-bottom:1px solid #24594a}
+.choix b{font-size:1.45rem;font-stretch:112%;font-weight:750}
+.choix span{color:#b9d3c7;font-size:16px;line-height:1.35}
+.choix svg{width:22px;transition:transform .3s}
+.choix a:hover,.choix a:focus-visible{background:#ffcb2d;color:#062a1f;padding-inline:18px}
+.choix a:hover span,.choix a:focus-visible span{color:#17402f}
+.choix a:hover svg{transform:translateX(5px)}
+@media(max-width:860px){
+  main{grid-template-columns:minmax(0,1fr);align-content:end;padding-top:36svh;width:calc(100% - 36px)}
+  .choix a{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.choix span{grid-row:2}.choix svg{grid-row:1/3;grid-column:2}
+}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div class="wrapper">
-  <p class="top-label">Aristide TCHETCHE · Data Analyst</p>
-  <h1>Choisissez votre<br><span>expérience</span></h1>
-  <p class="sub">Quatre façons d'explorer mon univers data</p>
-  <div class="cards">
-    <a href="normal.html" class="card card-ui"><div class="icon-box">🖥️</div><span class="card-name">Interface</span><span class="card-desc">Portfolio moderne &amp; interactif</span><span class="card-arr">→</span></a>
-    <a href="terminal.html" class="card card-term"><div class="icon-box">⌨️</div><span class="card-name">Terminal</span><span class="card-desc">Style CLI — pour les vrais</span><span class="card-arr">→</span></a>
-    <a href="book.html" class="card card-book"><div class="icon-box">📖</div><span class="card-name">Histoire</span><span class="card-desc">Narration immersive</span><span class="card-arr">→</span></a>
-    <a href="dashboard.html" class="card card-dash"><div class="icon-box">📊</div><span class="card-name">Dashboard</span><span class="card-desc">Mon parcours en chiffres</span><span class="card-arr">→</span></a>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<main>
+  <div class="texte">
+    <p class="qui"><strong>Aristide TCHETCHE</strong><br>Alternant data analyst chez Orange Wholesale France</p>
+    <h1>J'explique les chiffres à ceux qui décident.</h1>
+    <ul class="choix">
+      <li><a href="normal.html" data-forme="portrait"><b>Portfolio</b><span>Mon parcours et mes 9 projets</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></li>
+      <li><a href="dashboard.html" data-forme="barres"><b>Dashboard</b><span>Les mêmes années, en graphiques</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></li>
+      <li><a href="book.html" data-forme="livre"><b>Livre</b><span>De Cotonou à Lyon, à feuilleter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></li>
+      <li><a href="terminal.html" data-forme="invite"><b>Terminal</b><span>Interrogez mon CV en SQL</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></li>
+    </ul>
   </div>
-  <p class="hint">Cliquez sur une carte pour commencer</p>
-</div>
+</main>
 <script>
-const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
-let W,H,pts=[];
-const resize=()=>{W=canvas.width=innerWidth;H=canvas.height=innerHeight;init()};
-const init=()=>{pts=[];const n=Math.floor(W*H/10000);for(let i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*1.8+.4})};
-const draw=()=>{
-  ctx.clearRect(0,0,W,H);
-  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
-    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
-    if(d<130){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(80,140,255,${(1-d/130)*.2})`;ctx.lineWidth=.7;ctx.stroke()}
+/* Les points gravitent, puis se rangent pour dessiner la page survolée. */
+(() => {
+  const c = document.getElementById("ciel"), x = c.getContext("2d");
+  const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const N = innerWidth < 860 ? 620 : 1150, TAU = Math.PI * 2, COUL = ["#ffcb2d", "#ffcb2d", "#ffcb2d", "#f4f8f5", "#ff5a66"];
+  let L, H, cx, cy, R, forme = null, survol = false;
+  const pts = Array.from({ length: N }, (_, i) => {
+    const r = .16 + Math.sqrt(Math.random()) * 1.15;
+    return { r, a: Math.random() * TAU, v: (.05 + .05 / r) * .9, t: .9 + Math.random() ** 3 * 2.6, c: COUL[i % 5], x: 0, y: 0, k: .035 + Math.random() * .05 };
+  });
+
+  const dessins = {
+    portrait(g) { g.beginPath(); g.arc(100, 68, 40, 0, TAU); g.fill(); g.beginPath(); g.roundRect(28, 120, 144, 110, [72, 72, 0, 0]); g.fill(); },
+    barres(g) { [60, 98, 82, 150, 188].forEach((h, i) => g.fillRect(8 + i * 38, 200 - h, 28, h)); },
+    livre(g) { g.lineWidth = 9; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(100, 62); g.quadraticCurveTo(100 + s * 45, 30, 100 + s * 94, 52); g.lineTo(100 + s * 94, 172); g.quadraticCurveTo(100 + s * 45, 150, 100, 182); g.stroke(); for (const y of [84, 108, 132]) { g.beginPath(); g.moveTo(100 + s * 22, y - 8); g.quadraticCurveTo(100 + s * 48, y - 18, 100 + s * 76, y - 10); g.stroke(); } } g.beginPath(); g.moveTo(100, 62); g.lineTo(100, 182); g.stroke(); },
+    invite(g) { g.lineWidth = 24; g.lineJoin = "miter"; g.beginPath(); g.moveTo(22, 46); g.lineTo(84, 100); g.lineTo(22, 154); g.stroke(); g.fillRect(100, 146, 82, 22); }
+  };
+  const cibles = {};
+  for (const nom in dessins) {
+    const o = document.createElement("canvas"); o.width = 200; o.height = 230;
+    const g = o.getContext("2d", { willReadFrequently: true }); dessins[nom](g);
+    const d = g.getImageData(0, 0, 200, 230).data, ok = [];
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 128) { const p = i >> 2; ok.push([(p % 200 - 100) / 100, (Math.floor(p / 200) - 112) / 100]); }
+    cibles[nom] = pts.map(() => ok[Math.floor(Math.random() * ok.length)]);
   }
-  pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(120,180,255,.8)';ctx.fill()});
-  requestAnimationFrame(draw)
-};
-window.addEventListener('resize',resize);resize();draw();
+
+  const taille = () => {
+    const d = Math.min(devicePixelRatio || 1, 2); L = innerWidth; H = innerHeight;
+    c.width = L * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    const petit = L < 860; cx = petit ? L / 2 : L * .765; cy = petit ? H * .19 : H * .5; R = petit ? Math.min(L * .34, H * .16) : Math.min(L * .19, H * .34);
+  };
+  const image = (t, direct) => {
+    x.clearRect(0, 0, L, H);
+    const s = t / 1000;
+    for (let i = 0; i < N; i++) {
+      const p = pts[i]; let X, Y;
+      if (forme) { const q = cibles[forme][i]; X = cx + q[0] * R + Math.sin(s * 1.4 + i) * 1.6; Y = cy + q[1] * R + Math.cos(s * 1.2 + i) * 1.6; }
+      else { const a = p.a + s * p.v; const u = Math.cos(a) * p.r * R * 1.25, w = Math.sin(a) * p.r * R * .62; X = cx + u * .9 - w * .43; Y = cy + u * .43 + w * .9; }
+      if (direct) { p.x = X; p.y = Y; } else { p.x += (X - p.x) * p.k; p.y += (Y - p.y) * p.k; }
+      x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, p.t, 0, TAU); x.fill();
+    }
+  };
+  const boucle = t => { image(t); if (!document.hidden) requestAnimationFrame(boucle); };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !calme) requestAnimationFrame(boucle); });
+
+  const liens = [...document.querySelectorAll("[data-forme]")];
+  const montre = f => { forme = f; if (calme) image(0, true); };
+  for (const l of liens) {
+    for (const e of ["pointerenter", "focus"]) l.addEventListener(e, () => { survol = true; montre(l.dataset.forme); });
+    for (const e of ["pointerleave", "blur"]) l.addEventListener(e, () => { survol = false; montre(null); });
+  }
+  /* Sans survol (téléphone compris), les formes défilent d'elles-mêmes. */
+  let n = 0;
+  if (!calme) setInterval(() => { if (survol) return; n++; montre(n % 2 ? liens[(n >> 1) % 4].dataset.forme : null); }, 3600);
+
+  addEventListener("resize", () => { taille(); if (calme) image(0, true); });
+  taille(); image(0, true); if (!calme) requestAnimationFrame(boucle);
+})();
 </script>
 </body>
 </html>
