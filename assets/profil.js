@@ -54,7 +54,7 @@ window.PROFIL = {
       faits: [], outils: []
     },
     {
-      id: "ambassadeur", debut: "2022-09", fin: "2023-06", dates: "sept. 2022 – juin 2023",
+      id: "ambassadeur", debut: "2022-10", fin: "2023-06", dates: "oct. 2022 – juin 2023",
       poste: "Étudiant ambassadeur", lieu: "Université Claude Bernard Lyon 1",
       resume: "Présentation de l'université aux lycéens, sur les salons et pendant les journées portes ouvertes.",
       faits: [], outils: []
