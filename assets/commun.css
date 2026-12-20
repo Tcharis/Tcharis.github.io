@@ -1,0 +1,48 @@
+/* Base partagée par toutes les pages.
+   Couleurs : vert, jaune et rouge, en écho au Bénin. */
+@font-face{font-family:Archivo;src:url(polices/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Jetbrains;src:url(polices/jetbrains.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Garamond;src:url(polices/garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Garamond;src:url(polices/garamond-italique.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@view-transition{navigation:auto}
+:root{
+  color-scheme:light dark;
+  --fond:light-dark(#ffffff,#071f18); --plage:light-dark(#eef4f0,#0c2b22); --encre:light-dark(#0a2a20,#f2f7f3);
+  --doux:light-dark(#48645a,#a5c0b5); --trait:light-dark(#cbdad2,#1f4538);
+  --vert:#0b3b2c; --jaune:#ffcb2d; --rouge:light-dark(#c9203a,#ff7d86); --lien:light-dark(#0a6b4b,#6fdcae);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+img,svg,canvas{display:block;max-width:100%}
+.large{width:min(1200px,100% - 40px);margin-inline:auto}
+.saut{position:absolute;left:-999px}.saut:focus{left:16px;top:12px;z-index:99;background:var(--jaune);color:#0a2a20;padding:10px 16px}
+/* Barre de navigation */
+.barre{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fond) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--trait)}
+.barre .large{display:flex;align-items:center;gap:6px;min-height:64px}
+.barre .marque{font-weight:800;font-stretch:112%;text-decoration:none;margin-right:auto;white-space:nowrap}
+.barre nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.barre nav a{flex:none;padding:10px 13px;border-radius:99px;text-decoration:none;font-size:15px;color:var(--doux)}
+.barre nav a:hover{color:var(--encre)}
+.barre nav a[aria-current]{background:var(--jaune);color:#0a2a20;font-weight:650}
+.theme{flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
+.theme::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.pied{border-top:1px solid var(--trait);padding:28px 0 40px;font-size:15px;color:var(--doux)}
+.pied .large{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.pied a{padding:6px 0;margin-left:18px}.pied a:first-child{margin-left:0}
+@media(max-width:700px){.barre .large{flex-wrap:wrap;gap:0;padding-bottom:6px;min-height:0}.barre nav{order:3;width:100%;justify-content:space-between}.barre nav a{padding:10px 11px}html{scroll-padding-top:116px}}
+/* Apparition au défilement, sans JavaScript */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .monte{animation:monte both linear;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes monte{from{opacity:.15;transform:translateY(34px)}}
+}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
